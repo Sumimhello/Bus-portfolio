@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #070B1A;
+  --color-navy-900: #0B1026;
+  --color-navy-800: #121A3A;
+  --color-navy-700: #1A244D;
+  --color-blue-600: #1E3AF0;
+  --color-blue-500: #2E52FF;
+  --color-blue-400: #5B79FF;
+  --color-blue-200: #AFC0FF;
+  --color-ink-900: #0A0F22;
+  --color-text-muted: #9AA4C4;
+}
+
+@layer base {
+  html {
+    background-color: #070B1A;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5B79FF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cobalt-panel-gradient {
+  background: linear-gradient(135deg, #1E3AF0 0%, #2E52FF 60%, #5B79FF 120%);
+}
+
+.hero-radial-glow {
+  background:
+    radial-gradient(64% 58% at 78% 22%, rgba(46, 82, 255, 0.22) 0%, rgba(30, 58, 240, 0.06) 45%, rgba(7, 11, 26, 0) 75%),
+    radial-gradient(48% 44% at 14% 72%, rgba(91, 121, 255, 0.12) 0%, rgba(7, 11, 26, 0) 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
