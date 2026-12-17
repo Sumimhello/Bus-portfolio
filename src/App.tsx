@@ -14,7 +14,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#070B1A] text-white">
+    <div className="min-h-screen bg-[#F4F7FC] text-[#0B1228]">
       <Navbar />
 
       <main id="main-content">

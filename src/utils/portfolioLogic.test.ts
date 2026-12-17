@@ -3,9 +3,12 @@ import test from 'node:test';
 import { EXPERIENCES, PROJECTS } from '../data/portfolioData';
 import {
   buildMailtoUrl,
+  computeScrollProgress,
   filterExperiences,
   filterProjects,
+  formatAnimatedMetric,
   getExperienceCounts,
+  parseMetricDisplay,
   validateInquiryForm,
 } from './portfolioLogic';
 
@@ -33,6 +36,10 @@ test('filterProjects supports category filtering and case-insensitive keyword se
   const solidworksMatch = filterProjects(PROJECTS, 'all', 'solidworks');
   assert.equal(solidworksMatch.length, 1);
   assert.equal(solidworksMatch[0].id, 'tbwc-prototype');
+
+  const lobotMatch = filterProjects(PROJECTS, 'logistics', 'xgboost');
+  assert.equal(lobotMatch.length, 1);
+  assert.equal(lobotMatch[0].id, 'lobot-platform');
 
   const noMatch = filterProjects(PROJECTS, 'logistics', 'beer');
   assert.equal(noMatch.length, 0);
@@ -72,3 +79,32 @@ test('buildMailtoUrl encodes recipient, subject, and sender details safely', () 
   assert.ok(url.includes('Supply+Chain+Internship'));
   assert.ok(url.includes('linh%40company.vn'));
 });
+
+test('parseMetricDisplay and formatAnimatedMetric interpolate impact numbers cleanly', () => {
+  assert.deepEqual(parseMetricDisplay('3 Continents'), {
+    prefix: '',
+    target: 3,
+    suffix: ' Continents',
+  });
+  assert.deepEqual(parseMetricDisplay('60+ Members'), {
+    prefix: '',
+    target: 60,
+    suffix: '+ Members',
+  });
+  assert.equal(parseMetricDisplay('No Digits'), null);
+
+  assert.equal(formatAnimatedMetric('60+ Members', 0), '0+ Members');
+  assert.equal(formatAnimatedMetric('60+ Members', 0.5), '53+ Members');
+  assert.equal(formatAnimatedMetric('60+ Members', 1), '60+ Members');
+  assert.equal(formatAnimatedMetric('3 Continents', 1), '3 Continents');
+});
+
+test('computeScrollProgress clamps scroll ratio cleanly between 0 and 100', () => {
+  assert.equal(computeScrollProgress(0, 2000, 1000), 0);
+  assert.equal(computeScrollProgress(500, 2000, 1000), 50);
+  assert.equal(computeScrollProgress(1500, 2000, 1000), 100);
+  assert.equal(computeScrollProgress(-20, 2000, 1000), 0);
+  assert.equal(computeScrollProgress(0, 800, 900), 0);
+});
+
+

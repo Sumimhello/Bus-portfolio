@@ -122,3 +122,50 @@ export function getExperienceCounts(items: readonly ExperienceItem[]): Record<Ex
     leadership,
   };
 }
+
+export interface ParsedMetricDisplay {
+  prefix: string;
+  target: number;
+  suffix: string;
+}
+
+export function parseMetricDisplay(value: string): ParsedMetricDisplay | null {
+  const match = value.match(/^([^\d]*?)(\d+)(.*)$/);
+  if (!match) {
+    return null;
+  }
+
+  return {
+    prefix: match[1],
+    target: Number.parseInt(match[2], 10),
+    suffix: match[3],
+  };
+}
+
+export function formatAnimatedMetric(value: string, progress: number): string {
+  const parsed = parseMetricDisplay(value);
+  if (!parsed) {
+    return value;
+  }
+
+  const clamped = Math.max(0, Math.min(1, progress));
+  const eased = 1 - Math.pow(1 - clamped, 3);
+  const current = Math.round(parsed.target * eased);
+  return `${parsed.prefix}${current}${parsed.suffix}`;
+}
+
+export function computeScrollProgress(
+  scrollY: number,
+  scrollHeight: number,
+  clientHeight: number,
+): number {
+  const maxScroll = scrollHeight - clientHeight;
+  if (maxScroll <= 0) {
+    return 0;
+  }
+
+  const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+  return Math.round(ratio * 100);
+}
+
+
