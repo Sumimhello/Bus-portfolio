@@ -310,7 +310,8 @@ export const PROJECTS: ProjectItem[] = [
     tools: ['LSTM & TFT', 'XGBoost & Bayesian NN', 'Fuel Levy & BAF Modeling', 'TMS / EaaS Integration'],
     image: '/images/logistics-agv.jpg',
     imageAlt: 'LoBot predictive energy trajectory and freight fuel levy forecast dashboard schematic',
-    externalUrl: 'https://tecnoindicator.vercel.app',
+    externalUrl:
+      'https://tecnoindicator.lobotllc.workers.dev/?fbclid=IwY2xjawWRr5BleHRuA2FlbQIxMABwZG9mBWJyaWQRMGg4aElRM1I1OHVpQmRGdW9zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfZjtebtwbtpswQ7DBEg05WnqQ3Y0mUvtg07rEGG7DJNrEBT2SyGyYlfr9Bcw_aem_oZLEF9te9gxBONLThClkqw',
     externalLabel: 'Open LoBot Platform',
   },
   {
